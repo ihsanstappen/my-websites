@@ -1,0 +1,31 @@
+body{
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    background-image: url(../image/body-bg.jpg);    
+}
+
+p{
+    text-align: justify;
+    line-height: 140%;
+}
+#kapsayici{
+    width: 800px;
+    margin: auto;
+    background-color: whitesmoke;
+    padding: 15px;
+}
+
+.resim_sag{
+    float: right;
+    border: 2px solid gray;
+    width: 300px;
+    margin-left: 15px;
+    clear: both;
+}
+
+.resim_sol{
+    float: left;
+    border: 2px solid gray;
+    width: 300px;
+    margin-right: 15px;
+    clear: both;
+}

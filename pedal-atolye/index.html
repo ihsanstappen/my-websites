@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedal Atölye | Bisiklet Kiralama ve Tamir</title>
+<style>
+/* ===== Genel ayarlar ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; color: #134e4a; background: #f2f9f8; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+.kap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }   /* içerik genişliği */
+
+/* ===== 1) NAVBAR: flex + align-items + margin-left:auto ===== */
+.navbar { background: #134e4a; color: #fff; position: sticky; top: 0; z-index: 10; }
+.navbar .kap { display: flex; align-items: center; gap: 24px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+.logo { font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; }
+.logo img { height: 34px; }
+.menu { display: flex; gap: 20px; }
+.btn { background: #f97316; color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 24px; border: 0; cursor: pointer; display: inline-block; margin-right: auto; }
+.btn:hover { background: #fb923c; }
+.menu a { padding: 6px 4px; border-bottom: 2px solid transparent; }
+.menu a:hover { border-color: #f97316; }
+
+/* ===== 2) HERO: flex + yatay/dikey ortalama ===== */
+.hero { background: url("resimler/hero.png") center/cover no-repeat; color: #134e4a; min-height: 440px;
+        display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; gap: 16px; padding: 40px 12%; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); color: #0f3d39; }
+.hero p { max-width: 440px; color: #1e5650; font-weight: 500; }
+.hero .butonlar { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero .btn { margin-right: 0; }
+
+/* ===== 3) ÖZELLİK KARTLARI: flex-wrap + flex: 1 1 220px ===== */
+.baslik { text-align: center; margin: 56px 0 24px; }
+.baslik h2 { font-size: 2rem; color: #0f3d39; }
+.baslik p { color: #527974; }
+.kartlar { display: flex; flex-wrap: wrap; gap: 20px; }
+.kart { flex: 1 1 220px; background: #fff; border: 1px solid #dcebe9; border-radius: 14px; padding: 24px; text-align: center; transition: transform .2s, box-shadow .2s; }
+.kart .ikon img { width: 64px; height: 64px; object-fit: contain; }
+.kart h3 { margin: 10px 0 4px; color: #0f3d39; }
+.kart p { color: #527974; font-size: .95rem; }
+
+/* ===== 4) HAKKIMIZDA: iki sütun (flex: 1 ve flex: 2) ===== */
+.iki { display: flex; gap: 36px; align-items: center; flex-wrap: wrap; margin-top: 64px; }
+.iki .gorsel { flex: 1 1 320px; order: 2; border-radius: 16px; overflow: hidden; display: flex; }
+.iki .gorsel img { width: 100%; height: auto; display: block; border-radius: 16px; }
+.iki .yazi { flex: 1 1 340px; order: 1; }
+.iki .yazi h2 { margin-bottom: 12px; font-size: 1.9rem; color: #0f3d39; }
+.iki .yazi p { margin-bottom: 12px; color: #3b635e; }
+.iki .yazi .btn { margin-right: 0; margin-top: 6px; }
+
+/* ===== 5) MENÜ LİSTESİ: satır içi space-between ===== */
+.menuliste { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.urun { background: #fff; border: 1px solid #dcebe9; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 20px; }
+.urun img { width: 64px; height: 44px; object-fit: cover; border-radius: 8px; }
+.urun .ad { font-weight: 700; color: #0f3d39; margin-right: auto; }
+.urun small { display: block; color: #648782; font-weight: 400; }
+.fiyat { font-weight: 800; color: #ea580c; background: #ffedd5; padding: 6px 14px; border-radius: 20px; white-space: nowrap; font-size: .9rem; }
+
+/* ===== 6) YORUMLAR: kartlar yan yana ===== */
+.yorum { flex: 1 1 280px; background: #fff; border: 1px solid #dcebe9; border-radius: 12px; padding: 20px; }
+.yorum p { color: #3b635e; font-size: .95rem; }
+.yorum .kisi { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 700; color: #0f3d39; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; flex: none; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== 7) FOOTER: 3 sütun + alt satır ===== */
+footer { background: #134e4a; color: #cce3e0; margin-top: 64px; padding: 40px 0 16px; }
+.footust { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; text-align: center; }
+.footust > div { flex: 1 1 200px; }
+.footust h4 { color: #fff; margin-bottom: 8px; }
+.footust li { margin-bottom: 4px; }
+.footalt { border-top: 1px solid #236863; margin-top: 28px; padding-top: 14px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; font-size: .85rem; color: #99c2bd; }
+
+.menu a { white-space: nowrap; }
+@media (max-width: 640px) {
+  .logo { margin-left: auto; }
+  .menu { width: 100%; order: 3; justify-content: space-between; gap: 8px; font-size: .92rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- 1) NAVBAR -->
+<header class="navbar">
+  <div class="kap">
+    <nav class="menu">
+      <a href="#ozellik">Hizmetler</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#menu">Fiyatlar</a>
+      <a href="#yorum">Yorumlar</a>
+    </nav>
+    <a href="#menu" class="btn">Kirala</a>
+    <a href="#" class="logo"><img src="resimler/logo.png" alt="Pedal Atölye"></a>
+  </div>
+</header>
+
+<!-- 2) HERO -->
+<section class="hero">
+  <h1>Şehri pedallarla keşfet!</h1>
+  <p>Saatlik kirala, istediğin yerde bırak. Bisikletin bakımı ve kaskı bizden.</p>
+  <div class="butonlar">
+    <a href="#menu" class="btn">Fiyatları Gör</a>
+  </div>
+</section>
+
+<main class="kap">
+
+  <!-- 3) KARTLAR -->
+  <div class="baslik" id="ozellik">
+    <h2>Neler Yapıyoruz?</h2>
+    <p>Pedal Atölye'de her bisiklet sürücüsüne yer var.</p>
+  </div>
+  <div class="kartlar">
+    <article class="kart"><div class="ikon"><img src="resimler/kart-kirala.png" alt="Kiralama"></div><h3>Kiralama</h3><p>Saatlik ve günlük bisiklet kirala.</p></article>
+    <article class="kart"><div class="ikon"><img src="resimler/kart-tamir.png" alt="Tamir ve Bakım"></div><h3>Tamir ve Bakım</h3><p>Lastik, zincir, fren; hepsi aynı gün.</p></article>
+    <article class="kart"><div class="ikon"><img src="resimler/kart-tur.png" alt="Rehberli Tur"></div><h3>Rehberli Tur</h3><p>Hafta sonu sahil ve orman turları.</p></article>
+  </div>
+
+  <!-- 4) HAKKIMIZDA -->
+  <div class="iki" id="hakkimizda">
+    <div class="gorsel"><img src="resimler/hakkimizda.png" alt="Mahallenin bisikletçisi"></div>
+    <div class="yazi">
+      <h2>Mahallenin bisikletçisi</h2>
+      <p>Pedal Atölye, bisikleti herkes için ulaşılabilir yapmak isteyen üç arkadaşın küçük bir tamir tezgâhıyla başladı. Bugün 40'tan fazla bisikletimizle şehirde pedal çeviriyoruz.</p>
+      <p>İlk kiralamada kask ve kilit hediye. 🚲</p>
+      <a href="#yorum" class="btn">Yorumlara Bak</a>
+    </div>
+  </div>
+
+  <!-- 5) MENÜ -->
+  <div class="baslik" id="menu">
+    <h2>Fiyat Listesi</h2>
+    <p>Saatlik ücretlerimiz</p>
+  </div>
+  <div class="menuliste">
+    <div class="urun"><img src="resimler/urun-sehir.png" alt="Şehir Bisikleti"><div class="ad">Şehir Bisikleti<small>Rahat, sepetli, günlük kullanım</small></div><div class="fiyat">50 ₺ / saat</div></div>
+    <div class="urun"><img src="resimler/urun-dag.png" alt="Dağ Bisikleti"><div class="ad">Dağ Bisikleti<small>21 vites, geniş lastik</small></div><div class="fiyat">80 ₺ / saat</div></div>
+    <div class="urun"><img src="resimler/urun-elektrikli.png" alt="Elektrikli Bisiklet"><div class="ad">Elektrikli Bisiklet<small>Yokuşlarda motor desteği</small></div><div class="fiyat">150 ₺ / saat</div></div>
+    <div class="urun"><img src="resimler/urun-cocuk.png" alt="Çocuk Bisikleti"><div class="ad">Çocuk Bisikleti<small>Yardımcı tekerlekli</small></div><div class="fiyat">40 ₺ / saat</div></div>
+  </div>
+
+  <!-- 6) YORUMLAR -->
+  <div class="baslik" id="yorum">
+    <h2>Sürücülerimiz Ne Diyor?</h2>
+  </div>
+  <div class="kartlar">
+    <div class="yorum"><p>"Elektrikli bisikletle sahili turladık, harikaydı. Fiyatlar da makul!"</p><div class="kisi"><div class="avatar"><img src="resimler/avatar1.png" alt="Burak"></div>Burak</div></div>
+    <div class="yorum"><p>"Lastiğim patlamıştı, yarım saatte tamir ettiler. Teşekkürler Pedal Atölye."</p><div class="kisi"><div class="avatar"><img src="resimler/avatar2.png" alt="Elif"></div>Elif</div></div>
+  </div>
+</main>
+
+<!-- 7) FOOTER -->
+<footer>
+  <div class="kap">
+    <div class="footust">
+      <div><h4>Pedal Atölye</h4><p>Bisiklet kiralama ve tamir</p></div>
+      <div><h4>İletişim</h4><ul><li>📍 Sahil Caddesi No:5</li><li>📞 0 (212) 111 22 33</li></ul></div>
+    </div>
+    <div class="footalt"><span>© 2026 Pedal Atölye · Okul projesi, kurgusal işletmedir.</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
